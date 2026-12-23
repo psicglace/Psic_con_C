@@ -1,2 +1,2 @@
 # Psic_con_C
-Pagina para terapuetuas y oritedores vocacionales
+Pagina para terapeutuas y orientadores vocacionales
