@@ -2,8 +2,13 @@
   "name": "@cecil/web",
   "version": "0.1.0",
   "private": true,
-  "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
     "next": "^16.5.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
