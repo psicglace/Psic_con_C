@@ -9,6 +9,7 @@ async function bootstrap() {
     origin: process.env.WEB_ORIGIN ?? "http://localhost:3000",
     credentials: true
   });
+  app.enableCors();
   await app.listen(Number(process.env.PORT ?? 3001));
 }
 

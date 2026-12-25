@@ -2,6 +2,7 @@ import { Controller, Get, Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { SupabaseModule } from './supabase/supabase.module';
 import { SupabaseService } from './supabase/supabase.service';
+import { AuthModule } from './auth/auth.module';
 
 @Controller('health')
 class HealthController {
@@ -25,6 +26,7 @@ class HealthController {
       envFilePath: '.env',
     }),
     SupabaseModule,
+    AuthModule,
   ],
   controllers: [HealthController],
 })

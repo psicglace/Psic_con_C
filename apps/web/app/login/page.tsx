@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
-import { supabase } from "../../api/src/supabase";
+import { supabase } from "../../src/lib/supabase";
 
 export default function LoginPage() {
-  const [email, setEmail] = useState("");
+  const [apiResult, setApiResult] = useState<string | null>(null); = useState("");
   const [password, setPassword] = useState("");
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -48,7 +48,22 @@ export default function LoginPage() {
     setError(null);
     await supabase.auth.signOut();
   }
+  async function handleVerifyBackend() {
+    setApiResult("Verificando...");
+    const { data } = await supabase.auth.getSession();
+    const token = data.session?.access_token;
 
+    if (!token) {
+      setApiResult("No hay token de sesión.");
+      return;
+    }
+
+    const res = await fetch("/backend/auth/me", {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const json = await res.json();
+    setApiResult(JSON.stringify(json, null, 2));
+  }
   if (loading) {
     return (
       <main style={{ maxWidth: 420, margin: "4rem auto", padding: "1.5rem", fontFamily: "sans-serif" }}>
@@ -75,6 +90,37 @@ export default function LoginPage() {
       </h1>
 
       {user ? (
+        <button
+          type="button"
+          onClick={handleVerifyBackend}
+          style={{
+            width: "100%",
+            padding: "0.75rem",
+            marginBottom: "0.75rem",
+            backgroundColor: "#2a8ee4",
+            color: "#ffffff",
+            border: "none",
+            borderRadius: 8,
+            cursor: "pointer",
+          }}
+        >
+          Probar conexión Admin con NestJS
+        </button>
+
+        {apiResult && (
+          <pre
+            style={{
+              backgroundColor: "#f8fafc",
+              padding: "0.75rem",
+              borderRadius: 8,
+              fontSize: "0.8rem",
+              overflowX: "auto",
+              marginBottom: "1rem",
+            }}
+          >
+            {apiResult}
+          </pre>
+        )}
         <div>
           <p style={{ marginBottom: "0.5rem" }}>
             <strong>Sesión activa:</strong> {user.email}
