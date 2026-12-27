@@ -5,12 +5,13 @@ import type { User } from "@supabase/supabase-js";
 import { supabase } from "../../src/lib/supabase";
 
 export default function LoginPage() {
-  const [apiResult, setApiResult] = useState<string | null>(null); = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [apiResult, setApiResult] = useState<string | null>(null);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -46,8 +47,10 @@ export default function LoginPage() {
 
   async function handleLogout() {
     setError(null);
+    setApiResult(null);
     await supabase.auth.signOut();
   }
+
   async function handleVerifyBackend() {
     setApiResult("Verificando...");
     const { data } = await supabase.auth.getSession();
@@ -64,6 +67,7 @@ export default function LoginPage() {
     const json = await res.json();
     setApiResult(JSON.stringify(json, null, 2));
   }
+
   if (loading) {
     return (
       <main style={{ maxWidth: 420, margin: "4rem auto", padding: "1.5rem", fontFamily: "sans-serif" }}>
@@ -90,37 +94,6 @@ export default function LoginPage() {
       </h1>
 
       {user ? (
-        <button
-          type="button"
-          onClick={handleVerifyBackend}
-          style={{
-            width: "100%",
-            padding: "0.75rem",
-            marginBottom: "0.75rem",
-            backgroundColor: "#2a8ee4",
-            color: "#ffffff",
-            border: "none",
-            borderRadius: 8,
-            cursor: "pointer",
-          }}
-        >
-          Probar conexión Admin con NestJS
-        </button>
-
-        {apiResult && (
-          <pre
-            style={{
-              backgroundColor: "#f8fafc",
-              padding: "0.75rem",
-              borderRadius: 8,
-              fontSize: "0.8rem",
-              overflowX: "auto",
-              marginBottom: "1rem",
-            }}
-          >
-            {apiResult}
-          </pre>
-        )}
         <div>
           <p style={{ marginBottom: "0.5rem" }}>
             <strong>Sesión activa:</strong> {user.email}
@@ -128,6 +101,39 @@ export default function LoginPage() {
           <p style={{ marginBottom: "1.5rem" }}>
             <strong>Rol:</strong> {role}
           </p>
+
+          <button
+            type="button"
+            onClick={handleVerifyBackend}
+            style={{
+              width: "100%",
+              padding: "0.75rem",
+              marginBottom: "0.75rem",
+              backgroundColor: "#2a8ee4",
+              color: "#ffffff",
+              border: "none",
+              borderRadius: 8,
+              cursor: "pointer",
+            }}
+          >
+            Probar conexión Admin con NestJS
+          </button>
+
+          {apiResult && (
+            <pre
+              style={{
+                backgroundColor: "#f8fafc",
+                padding: "0.75rem",
+                borderRadius: 8,
+                fontSize: "0.8rem",
+                overflowX: "auto",
+                marginBottom: "1rem",
+              }}
+            >
+              {apiResult}
+            </pre>
+          )}
+
           <button
             type="button"
             onClick={handleLogout}
