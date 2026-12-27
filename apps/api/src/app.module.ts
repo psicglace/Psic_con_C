@@ -3,6 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { SupabaseModule } from './supabase/supabase.module';
 import { SupabaseService } from './supabase/supabase.service';
 import { AuthModule } from './auth/auth.module';
+import { ClientsModule } from './clients/clients.module';
 
 @Controller('health')
 class HealthController {
@@ -27,6 +28,7 @@ class HealthController {
     }),
     SupabaseModule,
     AuthModule,
+    ClientsModule,
   ],
   controllers: [HealthController],
 })
