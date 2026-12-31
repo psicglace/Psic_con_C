@@ -124,6 +124,24 @@ export default function LoginPage() {
               Ir al Panel Admin
             </Link>
           )}
+          {role !== "admin" && (
+            <Link
+              href="/portal"
+              style={{
+                display: "block",
+                textAlign: "center",
+                width: "100%",
+                padding: "0.75rem",
+                marginBottom: "0.75rem",
+                backgroundColor: "#2a8ee4",
+                color: "#ffffff",
+                borderRadius: 8,
+                fontWeight: 700,
+              }}
+            >
+              Ir a Mi Portal
+            </Link>
+          )}
           <button
             type="button"
             onClick={handleVerifyBackend}
