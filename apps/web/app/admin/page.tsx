@@ -369,7 +369,12 @@ export default function AdminDashboardPage() {
                   {clients.map((client) => (
                     <tr key={client.id} style={{ borderBottom: "1px solid #f1f5f9" }}>
                       <td style={{ padding: "0.75rem 0.5rem", fontWeight: 600 }}>
-                        {client.full_name}
+                        <Link
+                          href={`/admin/clients/${client.id}`}
+                          style={{ color: "#2a8ee4", textDecoration: "underline" }}
+                        >
+                          {client.full_name}
+                        </Link>
                       </td>
                       <td style={{ padding: "0.75rem 0.5rem" }}>{client.email}</td>
                       <td style={{ padding: "0.75rem 0.5rem", color: "#64748b" }}>
