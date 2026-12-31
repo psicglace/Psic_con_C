@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "../../src/lib/supabase";
@@ -61,16 +62,20 @@ export default function LoginPage() {
       return;
     }
 
-    const res = await fetch("/backend/auth/me", {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    const json = await res.json();
-    setApiResult(JSON.stringify(json, null, 2));
+    try {
+      const res = await fetch("/backend/auth/me", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const json = await res.json();
+      setApiResult(JSON.stringify(json, null, 2));
+    } catch {
+      setApiResult("No se pudo conectar con NestJS (¿está corriendo npm run dev:api?).");
+    }
   }
 
   if (loading) {
     return (
-      <main style={{ maxWidth: 420, margin: "4rem auto", padding: "1.5rem", fontFamily: "sans-serif" }}>
+      <main style={{ maxWidth: 420, margin: "4rem auto", padding: "1.5rem" }}>
         <p>Cargando sesión...</p>
       </main>
     );
@@ -101,7 +106,24 @@ export default function LoginPage() {
           <p style={{ marginBottom: "1.5rem" }}>
             <strong>Rol:</strong> {role}
           </p>
-
+          {role === "admin" && (
+            <Link
+              href="/admin"
+              style={{
+                display: "block",
+                textAlign: "center",
+                width: "100%",
+                padding: "0.75rem",
+                marginBottom: "0.75rem",
+                backgroundColor: "#7a3a94",
+                color: "#ffffff",
+                borderRadius: 8,
+                fontWeight: 700,
+              }}
+            >
+              Ir al Panel Admin
+            </Link>
+          )}
           <button
             type="button"
             onClick={handleVerifyBackend}
